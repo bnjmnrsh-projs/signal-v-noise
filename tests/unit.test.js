@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { debounce, hasArticles, throttle } from '../src/js/_helpers.js'
+import { aMenuSections, aSections } from '../src/js/_section_array.js'
 import { fInvalidRequest } from '../signal-v-noise-worker/src/_invalid_requests.js'
 import { assembleURL } from '../signal-v-noise-worker/src/_assemble_url.js'
 import { fCollateResponses } from '../signal-v-noise-worker/src/_collate_responses.js'
@@ -40,6 +42,25 @@ describe('worker helpers', () => {
     )
     expect(collated.top_stories).toEqual({ status: 'OK' })
     expect(collated.fallback.error).toContain('Error collating:')
+  })
+})
+
+describe('sections', () => {
+  it('leaves empty sections off the menu but keeps them as known sections', () => {
+    expect(aSections).toContain('sports')
+    expect(aMenuSections).not.toContain('sports')
+    expect(aMenuSections.length).toBe(aSections.length - 1)
+  })
+
+  it('gives every section a pill color', () => {
+    const css = readFileSync(
+      'src/styles/_category_color_assignments.css',
+      'utf8'
+    )
+    const missing = aSections.filter(
+      (section) => !new RegExp(`\\.pill\\.${section}[ ,]`).test(css)
+    )
+    expect(missing).toEqual([])
   })
 })
 

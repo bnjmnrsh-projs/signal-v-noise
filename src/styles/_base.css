@@ -1,3 +1,8 @@
+:root {
+  /* The masthead and the page below it move together */
+  --drawer: 0.25s ease;
+}
+
 html {
   height: 100%;
   font-family: Newsreader, serif;
@@ -18,6 +23,8 @@ body {
 
 .app {
   margin-top: 6.5em;
+  /* stylelint-disable-next-line plugin/no-low-performance-animation-properties -- follows the masthead */
+  transition: margin-top var(--drawer);
 
   .scrolled & {
     margin-top: 1.5em;

@@ -5,6 +5,8 @@
     max-width: 60em;
     margin-bottom: -5.5em;
     padding-top: 5.5em;
+    /* stylelint-disable-next-line plugin/no-low-performance-animation-properties -- follows the masthead */
+    transition: padding-top var(--drawer);
 
     &.scrolled {
       padding-top: 2em;
