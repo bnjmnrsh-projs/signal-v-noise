@@ -2,7 +2,7 @@ import { simpleRouter } from './_simple_router'
 import { Toast } from '@bnjmnrsh/toast'
 
 /**
- * Disable or enable links based on whether or not the section has an entry in LocalStoage.
+ * Disable or enable links based on whether or not the section has an entry in localStorage.
  * @param {NodeList} navEls
  * @param {boolean} disable
  * @returns void
@@ -17,7 +17,7 @@ function disableEnableLinks(navEls, disable = true) {
         el.setAttribute('aria-disabled', true)
       }
     } else {
-      if (el.dataset.stored === 'false') {
+      if (el.dataset.stored === 'false' && el.dataset.hash) {
         console.log('disableEnableLinks', el.dataset)
         el.setAttribute('href', '#' + el.dataset.hash)
         el.removeAttribute('aria-disabled')
@@ -32,13 +32,13 @@ function disableEnableLinks(navEls, disable = true) {
  *
  * @returns void
  */
-export function networkAvaliabilty() {
+export function networkAvailability() {
   const status = navigator.onLine ? 'online' : 'offline'
   document.body.setAttribute('data-network', status)
 
   const networkNotice = new Toast()
-  let curentNotice = ''
-  let timeStamp = Date.now().toString()
+  let currentNotice = ''
+  let timeStamp = Date.now()
 
   window.addEventListener('offline', (e) => {
     const nav = document.querySelectorAll('.noise .pill')
@@ -46,8 +46,8 @@ export function networkAvaliabilty() {
     timeStamp = Date.now()
     disableEnableLinks(nav)
     document.body.setAttribute('data-network', 'offline')
-    curentNotice = networkNotice.create(
-      'Sorry, you are currently off line',
+    currentNotice = networkNotice.create(
+      'Sorry, you are currently offline',
       0,
       false,
       true,
@@ -61,6 +61,6 @@ export function networkAvaliabilty() {
     document.body.setAttribute('data-network', 'online')
     disableEnableLinks(nav, false)
     if (Date.now() - timeStamp > 30000) simpleRouter()
-    networkNotice.destroy(curentNotice)
+    networkNotice.destroy(currentNotice)
   })
 }

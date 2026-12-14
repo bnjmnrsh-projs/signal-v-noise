@@ -12,7 +12,7 @@ export const simpleRouter = async function () {
     .querySelector('#app')
     .getAttribute('data-section')
 
-  urlHash = urlHash || 'home' // If there is no hash, were're home.
+  urlHash = urlHash || 'home' // If there is no hash, we're home.
 
   if (!loadedSection && !!urlHash) {
     // first load, but to a section not the homepage
@@ -21,11 +21,11 @@ export const simpleRouter = async function () {
       document.querySelector('#app').setAttribute('data-section', urlHash)
     }
   }
-  // scrollToTop triggers a hashchange, below prevents mutiple fireing of getArticles when this happens.
+  // scrollToTop triggers a hashchange, below prevents multiple firing of getArticles when this happens.
   if (urlHash === 'null' || urlHash === 'head') {
     window.removeEventListener('hashchange', simpleRouter)
     window.location.hash = loadedSection
-    // delay re-enableing the listener to prevent hashchange firing mutiple times.
+    // delay re-enabling the listener to prevent hashchange firing multiple times.
     // Could use a debounce but this works fine.
     setTimeout(() => window.addEventListener('hashchange', simpleRouter), 1)
   } else {
@@ -39,11 +39,15 @@ export const simpleRouter = async function () {
         .then(function (articles) {
           return buildArticlesUI(articles)
         })
-        .then(
-          // Disable UI loading state (slow down removal as it actaually feels better to have the blur then jank)
-          setTimeout(() => document.body.classList.remove('loading'), 300)
-        )
+        .then(() => {
+          // Disable UI loading state (slow down removal as it actually feels better to have the blur than jank)
+          return setTimeout(
+            () => document.body.classList.remove('loading'),
+            300
+          )
+        })
         .catch((errs) => {
+          document.body.classList.remove('loading')
           buildErrorsUI(errs)
           throw new Error('Unable to build articles', { cause: errs })
         })

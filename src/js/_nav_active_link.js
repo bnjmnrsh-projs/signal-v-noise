@@ -3,7 +3,7 @@
  *
  */
 export const navActiveLink = function () {
-  const currentPg = window.location.hash.replace('#', '')
+  const currentPg = window.location.hash.replace('#', '') || 'home'
   const nav = document.querySelector('nav.noise')
 
   // iterate over each link

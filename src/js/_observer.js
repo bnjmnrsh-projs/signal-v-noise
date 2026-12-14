@@ -1,10 +1,10 @@
 /**
- * A simple Intersection Observer handeler
+ * A simple Intersection Observer handler
  *
  * @param {object} options object
- * @param {string} id of container element, defaults to the body element
- * @param {string} class assigned to target elements, defaults to '.observable'
- * @returns
+ * @param {string} targets selector for target elements, defaults to '.observable'
+ * @param {string} targetObservedClass class assigned to observed elements, defaults to 'loaded'
+ * @returns {void}
  */
 export function observer(
   options = {},
@@ -21,17 +21,18 @@ export function observer(
   const targetEls = document.querySelectorAll(targets)
 
   if (!targetEls.length) {
-    console.warn('No observerable elements named', targets)
+    console.warn('No observable elements named', targets)
     return
   }
 
-  const handelIntersection = function (targetEls) {
-    targetEls.forEach((el) => {
-      if (el.isIntersecting) {
-        el.target.classList.add(targetObservedClass)
+  const handleIntersection = function (entries, obs) {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(targetObservedClass)
+        obs.unobserve(entry.target)
       }
     })
   }
-  const observer = new IntersectionObserver(handelIntersection, options)
-  targetEls.forEach((el) => observer.observe(el))
+  const io = new IntersectionObserver(handleIntersection, options)
+  targetEls.forEach((el) => io.observe(el))
 }

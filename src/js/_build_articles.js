@@ -3,9 +3,9 @@ import { aSections } from './_section_array'
 import { observer } from './_observer'
 
 /**
- * Build the articles from API data, triggered by _fetchArticles.js
+ * Build the articles from API data, triggered by _simple_router.js
  *
- * @param object oData, the incoming API data.
+ * @param {object} oData - The incoming API data.
  */
 export const buildArticlesUI = function (oData) {
   const articleList = document.querySelector('#articles')
@@ -14,21 +14,21 @@ export const buildArticlesUI = function (oData) {
   articleList.innerHTML =
             oData.top_stories.results
                 .map(function (article) {
-                    const vaidSection = aSections.indexOf(snitiz(article.section)) >= 0
-                    if (!vaidSection) {
+                    const validSection = aSections.indexOf(snitiz(article.section)) >= 0
+                    if (!validSection) {
                         if (
                           article.section === 'admin' ||
                           article.section === 'espanol'
                         )
-                          return '' // remove empty 'admin' sections, and spanish articles
+                          return '' // remove empty 'admin' sections, and Spanish articles
                     }
 
-                    if (!article.abstract) return '' // remove orpahaned articles
+                    if (!article.abstract) return '' // remove orphaned articles
 
                     let assembly = `<li>
                                     <article class="news-item ${snitiz(article.section)}">
                                         <header>`
-                    // Account for multimedia not coming in as expeced.
+                    // Account for multimedia not coming in as expected.
                     if (
                         'multimedia' in article &&
                         article.multimedia !== null &&
@@ -36,7 +36,7 @@ export const buildArticlesUI = function (oData) {
                     ) {
                         assembly += `<a href="${snitiz(article?.url)}" title="${snitiz(article.title)}">
                           <img class="loading-bg"
-                                scrset="
+                                srcset="
     ${snitiz(article.multimedia[0]?.url)} ${snitiz(article?.multimedia[0]?.width)}w,
     ${snitiz(article.multimedia[1]?.url)} ${snitiz(article?.multimedia[1]?.width)}w,
     ${snitiz(article.multimedia[2]?.url)} ${snitiz(article?.multimedia[2]?.width)}w"
@@ -51,16 +51,14 @@ export const buildArticlesUI = function (oData) {
                                         <section class="news-content">
                                             <header>
                                                 <h3 class="hyphens"><a href="${snitiz(article.url)
-                        }">${article.title}</a></h3>
+                        }">${snitiz(article.title)}</a></h3>
                                                   <p class="details">`
-                    if (vaidSection) {
-                        assembly += `<a class="pill ${snitiz(article.section)}" href="https://www.nytimes.com/section/${snitiz(article.section)}">`
-                    } else {
-                        if (article.section) {
-                            assembly += `<span class="pill ${snitiz(article.section)}">`
-                        }
+                    if (validSection) {
+                        assembly += `<a class="pill ${snitiz(article.section)}" href="https://www.nytimes.com/section/${snitiz(article.section)}">${snitiz(article.section)}</a>`
+                    } else if (article.section) {
+                        assembly += `<span class="pill ${snitiz(article.section)}">${snitiz(article.section)}</span>`
                     }
-                    assembly += `${snitiz(article.section)} ${vaidSection ? '</a>' : '</span>'}
+                    assembly += `
                                                     ${article?.byline ? '<span class="byline">' : ''}
                                                     ${article?.byline ? snitiz(article?.byline) : ''}
                                                     ${article?.byline ? '</span>' : ''}
