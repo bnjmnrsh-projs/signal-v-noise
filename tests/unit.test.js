@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { debounce, throttle } from '../src/js/_helpers.js'
+import { debounce, hasArticles, throttle } from '../src/js/_helpers.js'
 import { fInvalidRequest } from '../signal-v-noise-worker/src/_invalid_requests.js'
 import { assembleURL } from '../signal-v-noise-worker/src/_assemble_url.js'
 import { fCollateResponses } from '../signal-v-noise-worker/src/_collate_responses.js'
@@ -44,6 +44,21 @@ describe('worker helpers', () => {
 })
 
 describe('frontend helpers', () => {
+  it('hasArticles accepts a list with articles in it', () => {
+    expect(hasArticles({ top_stories: { results: [{}] } })).toBe(true)
+  })
+
+  it.each([
+    // What the API sends for a section it no longer fills
+    [{ top_stories: { status: 'OK', num_results: 0, results: null } }],
+    [{ top_stories: { status: 'OK', results: [] } }],
+    [{ top_stories: { status: 429 } }],
+    [{}],
+    [null]
+  ])('hasArticles rejects %j', (data) => {
+    expect(hasArticles(data)).toBe(false)
+  })
+
   it('debounce invokes callback after wait period', () => {
     vi.useFakeTimers()
     const fn = vi.fn()
