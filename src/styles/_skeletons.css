@@ -1,15 +1,15 @@
 /* Skeleton screens for loading articles styles */
 article.loading {
   flex: 1 1 auto;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: space-between;
-  height: 450px;
+  width: auto;
+  height: 470px;
   opacity: 1;
 }
 
 /* Loading animation */
 .loading-bg {
-  animation: loading 59s ease infinite;
   animation: loading 10s ease infinite;
   background: linear-gradient(
     89deg,
@@ -28,16 +28,17 @@ article.loading {
 
 article.loading section.loading-bg,
 article.loading header.loading-bg {
-  height: 100%;
   border-radius: 3px;
   background-color: var(--sundayreview-article);
 }
 
 article.loading header.loading-bg {
   width: 100%;
+  height: 80%;
 }
 
 article.loading section.loading-bg {
-  width: 45%;
+  width: 100%;
+  height: 20%;
   margin: 0;
 }

@@ -1,6 +1,5 @@
 /* Navigation */
 .noise {
-  align-items: flex-end;
   margin: 0 auto;
   padding: 1em 2em 0;
   border-bottom: 1px var(--shadows) solid;
@@ -19,7 +18,7 @@
     text-decoration: none;
 
     &::before {
-      content: '\200B'; /* accesability, thanks Scott O’Hara */
+      content: '\200B'; /* accessibility, thanks Scott O’Hara */
     }
   }
 }

@@ -48,8 +48,6 @@ h6 {
   overflow-wrap: break-word;
 }
 
-#app,
-#root,
-#__next {
+#app {
   isolation: isolate;
 }

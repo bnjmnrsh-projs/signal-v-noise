@@ -1,6 +1,6 @@
 /* Media queries */
 
-@media screen and (max-width: 750px) {
+@media screen and (width <= 750px) {
   body {
     max-width: 60em;
     margin-bottom: -5.5em;
@@ -29,9 +29,6 @@
 
     & h1 {
       border: none;
-
-      /* margin: 0;
-        padding: 0.6em 0; */
       font-size: 3.6em;
     }
 
@@ -49,24 +46,8 @@
     }
 
     & .pill {
-      /* width: 90%; */
       font-size: 0.7em;
       line-height: normal;
-    }
-  }
-
-  article.loading {
-    flex-direction: column;
-    width: auto;
-    height: 470px;
-
-    & header.loading-bg {
-      width: 100%;
-      height: 80%;
-    }
-
-    & section.loading-bg {
-      width: 100%;
     }
   }
 
@@ -81,12 +62,7 @@
       width: 1rem;
     }
   }
-}
 
-
-/* Media screen rule below 750px */
-
-@media screen and (max-width: 750px) {
   .page-footer {
     align-items: flex-end;
 
@@ -97,7 +73,7 @@
     & .colophon {
       display: inline-flex;
       text-align: center;
-      gap: .5em;
+      gap: 0.5em;
     }
 
     & .author {
@@ -111,7 +87,7 @@
   }
 }
 
-@media screen and (max-width: 450px) {
+@media screen and (width <= 450px) {
   body {
     height: 100vh;
     padding-top: 3em;
@@ -122,10 +98,6 @@
     position: fixed;
   }
 
-  [data-network='offline'] .masthead {
-    top: 40px;
-  }
-
   .masthead h1 {
     font-size: 2.6em;
   }
@@ -134,14 +106,12 @@
     padding: 0.6em;
     border-top: none;
   }
-
 }
 
-@media screen and (max-width: 350px) {
+@media screen and (width <= 350px) {
   .masthead h1 {
     font-size: 1.6em;
   }
-
 }
 
 @media (orientation: landscape) {
@@ -151,7 +121,7 @@
   }
 }
 
-@media screen and (min-width: 1080px) and (orientation: landscape) {
+@media screen and (width >= 1080px) and (orientation: landscape) {
   body {
     max-width: 1080px;
   }
@@ -160,10 +130,13 @@
 @media screen and (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-    transition: scroll 0s;
+  }
 
-    & > * {
-      transition: all 0.1s ease;
-    }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

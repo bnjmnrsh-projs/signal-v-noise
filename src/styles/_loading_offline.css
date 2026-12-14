@@ -1,4 +1,4 @@
-/* Loading animation & offline componets  */
+/* Loading animation & offline components */
 
 .loader,
 .offline-notice {
@@ -10,16 +10,27 @@
   transition: opacity 1s ease;
 }
 
+/* Loading animation */
 .loader {
   height: 5px;
+  animation: loading 10s ease infinite;
   opacity: 0;
   background-color: var(--newsprint) !important;
+  background-image: linear-gradient(
+    89deg,
+    var(--home-pill),
+    transparent,
+    transparent,
+    var(--home-pill),
+    transparent,
+    transparent,
+    var(--home-pill),
+    transparent,
+    transparent
+  );
+  background-size: 300% 200%;
 
-  & .loading-bg {
-    background-color: var(--insider-pill);
-  }
-
-  @nest .loading & {
+  .loading & {
     opacity: 1;
   }
 }
@@ -50,7 +61,7 @@
     margin-top: 9em;
   }
 
-  &.scrolled #app{
+  &.scrolled #app {
     margin-top: 4em;
   }
 }
@@ -62,25 +73,6 @@
   opacity: 0;
 }
 
-/* Loading animation */
-.loader {
-  animation: loading 59s ease infinite;
-  animation: loading 10s ease infinite;
-  background: linear-gradient(
-    89deg,
-    var(--home-pill),
-    transparent,
-    transparent,
-    var(--home-pill),
-    transparent,
-    transparent,
-    var(--home-pill),
-    transparent,
-    transparent
-  );
-  background-size: 300% 200%;
-}
-
 /* disabled links */
 [aria-disabled='true'][data-stored='false'] {
   cursor: not-allowed;
@@ -88,7 +80,7 @@
 }
 
 [aria-disabled='true'][data-stored='true'] {
-  cursor:pointer;
+  cursor: pointer;
   filter: saturate(1);
 }
 
