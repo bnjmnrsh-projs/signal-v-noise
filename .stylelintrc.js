@@ -37,7 +37,8 @@ module.exports = {
           'color',
           'background-color',
           'background-position',
-          'box-shadow'
+          'box-shadow',
+          'visibility'
         ]
       }
     ]

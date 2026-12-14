@@ -12,6 +12,7 @@
   overflow: hidden;
   transform-origin: center;
   transition:
+    visibility 0.3s,
     opacity 0.3s cubic-bezier(0.25, 0.25, 0, 1),
     transform 0.3s cubic-bezier(0.25, 0.25, 0, 1);
   border: none;

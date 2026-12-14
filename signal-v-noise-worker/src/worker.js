@@ -62,9 +62,8 @@ function fConstructHeaders(currentTime, oRequest) {
       'content-type': 'application/json;charset=UTF-8'
     },
     cf: {
-      cacheTtl: cCaching.nTTL,
-      //  For enterprise only: https://developers.cloudflare.com/cache/plans/
-      // cacheTtlByStatus: `{ "200-399": ${cCaching.nTTL}, "400-499": -1, "500-599": -1 }`,
+      // Not cacheTtl: that would also hold on to rate limit and error responses
+      cacheTtlByStatus: { '200-299': cCaching.nTTL, '300-599': -1 },
       cacheEverything: cCaching.bCacheEverything,
       cacheKey: oRequest.url.toString()
     }
@@ -133,8 +132,12 @@ async function fHandleRequest(oRequest, ctx) {
       fCollateResponses(aResults, aToFetch)
     )
     const oResponse = new Response(sCollatedResults, oHeaders)
+    // NYT reports success as { status: 'OK' }. Errors must not be cached, or a
+    // single rate limit response would be replayed until the TTL runs out.
+    const bAllOK = aResponses.every((resp) => resp?.status === 'OK')
+    if (!bAllOK) oResponse.headers.set('Cache-Control', 'no-store')
     console.log('fHandleRequest oResponse:', oResponse)
-    if (oCache) {
+    if (oCache && bAllOK) {
       const cacheWrite = oCache.put(oRequest.url.toString(), oResponse.clone())
       if (ctx?.waitUntil) {
         ctx.waitUntil(cacheWrite)

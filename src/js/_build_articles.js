@@ -29,6 +29,8 @@ export const buildArticlesUI = function (oData) {
                                     <article class="news-item ${snitiz(article.section)}">
                                         <header>`
                     // Account for multimedia not coming in as expected.
+                    // Use the 600px 3:2 crop. No srcset: the API's other sizes are different crops
+                    // (uncropped original, square thumbnail), not the same image at other widths.
                     if (
                         'multimedia' in article &&
                         article.multimedia !== null &&
@@ -36,11 +38,6 @@ export const buildArticlesUI = function (oData) {
                     ) {
                         assembly += `<a href="${snitiz(article?.url)}" title="${snitiz(article.title)}">
                           <img class="loading-bg"
-                                srcset="
-    ${snitiz(article.multimedia[0]?.url)} ${snitiz(article?.multimedia[0]?.width)}w,
-    ${snitiz(article.multimedia[1]?.url)} ${snitiz(article?.multimedia[1]?.width)}w,
-    ${snitiz(article.multimedia[2]?.url)} ${snitiz(article?.multimedia[2]?.width)}w"
-
                             src="${snitiz(article.multimedia[1]?.url)}"
                             height="${snitiz(article.multimedia[1]?.height)}"
                             width="${snitiz(article?.multimedia[1]?.width)}"
