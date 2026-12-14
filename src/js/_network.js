@@ -46,13 +46,9 @@ export function networkAvailability() {
     timeStamp = Date.now()
     disableEnableLinks(nav)
     document.body.setAttribute('data-network', 'offline')
-    currentNotice = networkNotice.create(
-      'Sorry, you are currently offline',
-      0,
-      false,
-      true,
-      ['offline-notice']
-    )
+    currentNotice = networkNotice.create('Sorry, you are currently offline', {
+      classes: ['offline-notice']
+    })
   })
 
   window.addEventListener('online', () => {
