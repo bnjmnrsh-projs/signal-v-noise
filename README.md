@@ -11,10 +11,10 @@ Live: [https://bnjmnrsh-projs.github.io/signal-v-noise/](https://bnjmnrsh-projs.
 - ES6/Next syntax (const, let, arrow functions, template literals, destructuring assignment, etc.)
 - Modules to export functions, classes, etc.
 - Async/Await to simplify asynchronous code (instead of callbacks or promises alone).
-- Fetch & Rest APIs
+- Fetch & REST APIs
 - Intersection Observer
-- Navigator.online for offline support
-- LocalStorage to cache (dogfooding with [Satchel](https://github.com/bnjmnrsh/Satchel)) for offline, or if the API fails (i.e. 429 etc.)
+- Navigator.onLine for offline support
+- localStorage to cache (dogfooding with [Satchel](https://github.com/bnjmnrsh/Satchel)) for offline, or if the API fails (i.e. 429 etc.)
 - DOM Manipulation using template literals and methods like querySelector to select, create and manipulate DOM.
 - Use of event handlers to respond to user interaction
 - Error handling using try/catch blocks
@@ -34,13 +34,13 @@ The NYT APIs are quite restrictive, so the next steps are to aggressively fine-t
 
 ### Tooling:
 
-- Git & Github
-- Eslint
+- Git & GitHub
+- ESLint
 - Stylelint
 - Prettier
 - Parcel
-- Browserlist
+- Browserslist
 - PostCSS
 - EditorConfig
-- NPM
+- npm
 - Vitest

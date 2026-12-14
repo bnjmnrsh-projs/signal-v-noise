@@ -1,8 +1,5 @@
 {
-	"editorconfig": true,
-	"printWidth": 140,
-	"singleQuote": true,
-	"semi": false,
-	"useTabs": true,
-	"trailingComma": "none"
+  "singleQuote": true,
+  "semi": false,
+  "trailingComma": "none"
 }

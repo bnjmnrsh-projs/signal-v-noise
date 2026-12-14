@@ -1,19 +1,25 @@
 {
   "name": "signal-v-noise",
   "version": "2022.11.02",
-  "description": "Code kata using NYT api, Cloudflare Workers, localStorage and a Service Worker",
+  "description": "Code kata using NYT API, Cloudflare Workers, localStorage and a Service Worker",
   "scripts": {
     "clean": "rimraf ./docs",
-    "start": "npm-run-all -s clean parcel_start",
+    "start": "npm run clean && npm run parcel_start",
     "parcel_start": "parcel 'src/*.html' --dist-dir docs",
-    "build": "npm-run-all -s clean parcel_build",
-    "parcel_build": "parcel build 'src/*.html' --dist-dir docs --public-url ./"
+    "build": "npm run clean && npm run parcel_build",
+    "parcel_build": "parcel build 'src/*.html' --dist-dir docs --public-url ./",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint 'src/**/*.css'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bnjmnrsh-projs/signal-v-noise.git"
   },
-  "author": "benjmnrsh",
+  "author": "bnjmnrsh",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/bnjmnrsh-projs/signal-v-noise/issues"
@@ -30,37 +36,36 @@
     "not op_mini all"
   ],
   "devDependencies": {
-    "@parcel/packager-raw-url": "^2.7.0",
-    "@parcel/transformer-webmanifest": "^2.7.0",
-    "eslint": "^8.23.1",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-config-standard": "^17.0.0",
-    "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-json-format": "^2.0.1",
-    "eslint-plugin-json-schema-validator": "^4.0.2",
-    "eslint-plugin-jsonc": "^2.4.0",
-    "eslint-plugin-promise": "^6.0.1",
-    "npm-run-all": "^4.1.5",
-    "parcel": "^2.7.0",
-    "parcel-reporter-static-files-copy": "^1.4.0",
-    "postcss-banner": "^4.0.1",
-    "prettier": "^2.7.1",
-    "rimraf": "^3.0.2",
-    "stylelint": "^14.12.0",
-    "stylelint-config-html": "^1.1.0",
-    "stylelint-config-prettier": "^9.0.3",
-    "stylelint-config-property-sort-order-smacss": "^9.0.0",
-    "stylelint-config-recommended": "^9.0.0",
-    "stylelint-config-standard": "^28.0.0",
-    "stylelint-high-performance-animation": "^1.6.0",
-    "stylelint-no-unsupported-browser-features": "^5.0.4",
-    "stylelint-order": "^5.0.0",
-    "stylelint-use-nesting": "^4.0.0",
-    "vitest": "^0.23.4",
-    "wrangler": "^3.22.3"
+    "@parcel/packager-raw-url": "^2.16.4",
+    "@parcel/transformer-webmanifest": "^2.16.4",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-json-schema-validator": "^6.0.0",
+    "eslint-plugin-jsonc": "^3.0.0",
+    "eslint-plugin-promise": "^7.2.0",
+    "globals": "^16.0.0",
+    "neostandard": "^0.12.0",
+    "parcel": "^2.16.4",
+    "parcel-reporter-static-files-copy": "^1.5.3",
+    "postcss-html": "^2.0.0",
+    "prettier": "^3.5.0",
+    "rimraf": "^6.1.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-html": "^2.0.0",
+    "stylelint-config-property-sort-order-smacss": "^12.0.0",
+    "stylelint-config-standard": "^41.0.0",
+    "stylelint-high-performance-animation": "^2.0.0",
+    "stylelint-no-unsupported-browser-features": "^8.1.0",
+    "stylelint-order": "^9.0.0",
+    "stylelint-use-nesting": "^6.0.2",
+    "vitest": "^5.0.0"
   },
   "dependencies": {
     "@bnjmnrsh/satchel": "github:bnjmnrsh/satchel",
     "@bnjmnrsh/toast": "github:bnjmnrsh/toast"
+  },
+  "overrides": {
+    "minimatch": "^11.0.13"
   }
 }
