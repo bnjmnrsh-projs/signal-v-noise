@@ -1,2 +1,7 @@
 **/*.js
-vendor/**/*.{css, scss, sass}
+docs/**
+dist/**
+build/**
+.parcel-cache/**
+node_modules/**
+vendor/**/*.{css,scss,sass}

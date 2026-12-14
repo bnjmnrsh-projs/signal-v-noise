@@ -1,9 +1,9 @@
 /*
       The sections listed, in the 'section' param in the API, may not always resolve to
         a section via https://www.nytimes.com/section/{section}.
-      The list that appears on the top-stories doumentation, is also not complete.
+      The list that appears on the top-stories documentation, is also not complete.
       As there isn't an endpoint that I am aware of for getting an official list of sections,
-      I'm rolling own.
+      I'm rolling my own.
 
       https://developer.nytimes.com/docs/top-stories-product/1/overview
   */

@@ -62,7 +62,7 @@
   --world-article: hsl(120deg 35% 36% / 3%);
 }
 
-/* Color styles for news catagories */
+/* Color styles for news categories */
 .news-item.arts {
   background-color: var(--arts-article);
 }
@@ -265,7 +265,7 @@
 }
 
 .news-item.t-magazine {
-  background-color: var(--magazine-article);
+  background-color: var(--t-magazine-article);
 }
 
 .pill.t-magazine {

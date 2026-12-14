@@ -19,7 +19,7 @@ export const buildNav = function (rootEl, navEls) {
 }
 
 // Add event listener for Satchel and refresh data-storage attrs on links when a store is added for that section.
-// Goal here is to be able to highlight the ones that a user can navigate to when they are off line.
+// Goal here is to be able to highlight the ones that a user can navigate to when they are offline.
 
 window.addEventListener('Satchel', refreshLinkData)
 
