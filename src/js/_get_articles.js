@@ -1,4 +1,5 @@
 import { Satchel } from '@bnjmnrsh/satchel'
+import { hasArticles } from './_helpers'
 
 const API = 'https://news.bnjmnrsh.com'
 
@@ -21,7 +22,7 @@ function getStoredArticles(sSection, bForceStore = false) {
     const inStorage = storedArticles?.get(
       !navigator.onLine || bForceStore
     )?.data
-    if (inStorage) return inStorage
+    if (hasArticles(inStorage)) return inStorage
     console.log(`${sSection} not in localStorage ...`)
     return false
   }
@@ -30,13 +31,15 @@ function getStoredArticles(sSection, bForceStore = false) {
 
 async function fetchArticles(sSection) {
   console.log('fetching fresh articles...')
-  const articles = fetch(API + '?section=' + sSection)
+  // Skip the browser's HTTP cache, which Cloudflare sets to 4 hours. Satchel keeps
+  // articles for 5 minutes, and the Worker has its own cache.
+  const articles = fetch(API + '?section=' + sSection, { cache: 'no-store' })
     .then(function (resp) {
       if (resp.ok && resp.status === 200) return resp.json()
       throw resp
     })
     .then(function (data) {
-      if (data.top_stories.status !== 'OK') {
+      if (data.top_stories.status !== 'OK' || !hasArticles(data)) {
         throw data
       }
       // Store in localStorage

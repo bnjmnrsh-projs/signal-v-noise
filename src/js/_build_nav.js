@@ -2,7 +2,7 @@ import { getAllPocketKeys } from '@bnjmnrsh/satchel/dist/bindle'
 /**
  * Build the nav pills using our section array.
  *
- * @param {array} [data=aSections]
+ * @param {array} [data=aMenuSections]
  */
 export const buildNav = function (rootEl, navEls) {
   const store = getAllPocketKeys(true, 'svn-store')

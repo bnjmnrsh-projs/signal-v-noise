@@ -72,4 +72,14 @@ function throttle(func, wait = 1000) {
   }
 }
 
-export { snitiz, debounce, throttle }
+/**
+ * Check that an API response has articles in it. The API can answer 'OK' with `results: null`.
+ *
+ * @param {object} data - The API response.
+ * @returns {boolean}
+ */
+const hasArticles = function (data) {
+  return Boolean(data?.top_stories?.results?.length)
+}
+
+export { debounce, hasArticles, snitiz, throttle }

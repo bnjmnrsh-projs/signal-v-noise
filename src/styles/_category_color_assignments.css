@@ -16,6 +16,8 @@
   --books-article: hsl(2deg 24% 28% / 3%);
   --business-pill: hsl(253deg 28% 41%);
   --business-article: hsl(253deg 28% 41% / 3%);
+  --crosswords-pill: hsl(262deg 38% 45%);
+  --crosswords-article: hsl(262deg 38% 45% / 3%);
   --fashion-pill: rgb(189 29 66);
   --fashion-article: hsl(347deg 30% 72% / 3%);
   --food-pill: rgb(145 60 142);
@@ -26,6 +28,8 @@
   --home-article: hsl(221deg 76% 38% / 3%);
   --insider-pill: hsl(208deg 87% 44% / 100%);
   --insider-article: hsl(208deg 87% 44% / 3%);
+  --learning-pill: hsl(16deg 55% 38%);
+  --learning-article: hsl(16deg 55% 38% / 3%);
   --magazine-pill: rgb(78 88 30);
   --magazine-article: hsl(70deg 36% 54% / 3%);
   --movies-pill: hsl(120deg 48% 62% / 100%);
@@ -58,8 +62,12 @@
   --upshot-article: hsl(355deg 67% 26% / 3%);
   --us-pill: hsl(225deg 56% 21% / 100%);
   --us-article: hsl(225deg 34% 23% / 3%);
+  --weather-pill: hsl(199deg 62% 34%);
+  --weather-article: hsl(199deg 62% 34% / 3%);
   --world-pill: hsl(120deg 35% 36% / 100%);
   --world-article: hsl(120deg 35% 36% / 3%);
+  --your-money-pill: hsl(152deg 52% 26%);
+  --your-money-article: hsl(152deg 52% 26% / 3%);
 }
 
 /* Color styles for news categories */
@@ -96,6 +104,15 @@
 
 .pill.business {
   background-color: var(--business-pill);
+  color: var(--newsprint);
+}
+
+.news-item.crosswords {
+  background-color: var(--crosswords-article);
+}
+
+.pill.crosswords {
+  background-color: var(--crosswords-pill);
   color: var(--newsprint);
 }
 
@@ -147,6 +164,15 @@
 
 .pill.insider {
   background-color: var(--insider-pill);
+  color: var(--newsprint);
+}
+
+.news-item.learning {
+  background-color: var(--learning-article);
+}
+
+.pill.learning {
+  background-color: var(--learning-pill);
   color: var(--newsprint);
 }
 
@@ -304,6 +330,15 @@
   color: var(--newsprint);
 }
 
+.news-item.weather {
+  background-color: var(--weather-article);
+}
+
+.pill.weather {
+  background-color: var(--weather-pill);
+  color: var(--newsprint);
+}
+
 .news-item.espanol,
 .news-item.world {
   background-color: var(--world-article);
@@ -312,5 +347,14 @@
 .pill.espanol,
 .pill.world {
   background-color: var(--world-pill);
+  color: var(--newsprint);
+}
+
+.news-item.your-money {
+  background-color: var(--your-money-article);
+}
+
+.pill.your-money {
+  background-color: var(--your-money-pill);
   color: var(--newsprint);
 }

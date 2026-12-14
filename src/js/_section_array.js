@@ -14,11 +14,14 @@ export const aSections = [
   'books',
   'business',
   'climate',
+  'crosswords',
   'dining',
+  'education',
   'fashion',
   'food',
   'health',
   'insider',
+  'learning',
   'magazine',
   'movies',
   'nyregion',
@@ -36,5 +39,16 @@ export const aSections = [
   'travel',
   'upshot',
   'us',
-  'world'
+  'weather',
+  'well',
+  'world',
+  'your-money'
 ]
+
+// Sections the API no longer fills. They stay in the list above so that stories filed
+// under them keep their pill link, but they are left off the menu.
+const aEmptySections = ['sports']
+
+export const aMenuSections = aSections.filter(
+  (section) => !aEmptySections.includes(section)
+)
