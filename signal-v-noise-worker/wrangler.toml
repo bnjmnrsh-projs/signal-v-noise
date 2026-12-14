@@ -3,6 +3,8 @@ main = "src/worker.js"
 compatibility_date = "2022-09-20"
 account_id = "f60bbee010ecca0652fb3fa11fb8e268"
 workers_dev = true
+# The Cache API only works on a custom domain, not on workers.dev
+routes = [{ pattern = "news.bnjmnrsh.com", custom_domain = true }]
 
 [placement]
 mode = "smart"

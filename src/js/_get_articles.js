@@ -1,6 +1,6 @@
 import { Satchel } from '@bnjmnrsh/satchel'
 
-const API = 'https://signal-v-noise-worker.bnjmnrsh.workers.dev'
+const API = 'https://news.bnjmnrsh.com'
 
 /**
  * Gets Articles stored in localStorage using Satchel
