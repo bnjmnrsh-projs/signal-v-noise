@@ -62,8 +62,8 @@
     "vitest": "^5.0.0"
   },
   "dependencies": {
-    "@bnjmnrsh/satchel": "github:bnjmnrsh/satchel#0.3.0",
-    "@bnjmnrsh/toast": "github:bnjmnrsh/toast#v0.2.0"
+    "@bnjmnrsh/satchel": "github:bnjmnrsh/satchel#0.4.0",
+    "@bnjmnrsh/toast": "github:bnjmnrsh/toast#v0.2.1"
   },
   "overrides": {
     "minimatch": "^11.0.13"
